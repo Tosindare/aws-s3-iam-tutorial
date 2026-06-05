@@ -1,0 +1,86 @@
+# =========================
+# AWS Credentials & Secrets
+# =========================
+.aws/
+*.pem
+*.key
+*.crt
+*.pfx
+credentials
+credentials.*
+*.credentials
+aws-credentials*
+.env
+.env.*
+!.env.example
+terraform.tfvars
+terraform.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+secret*
+*secret*
+*SECRET*
+*password*
+*PASSWORD*
+*.token
+access_key*
+secret_key*
+
+# =========================
+# Terraform
+# =========================
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+ENV/
+env/
+.python-version
+pip-log.txt
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# =========================
+# LocalStack
+# =========================
+.localstack/
+volume/
+
+# =========================
+# Misc
+# =========================
+*.log
+tmp/
+temp/
+.cache/
+node_modules/
