@@ -1,0 +1,20 @@
+# LocalStack for S3 Zero-to-Hero tutorial
+# Runs a local S3-compatible endpoint at http://localhost:4566
+#
+# Usage:
+#   docker compose up -d     # start in background
+#   docker compose down      # stop and remove
+#   docker compose logs -f   # view logs
+
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: s3-tutorial-localstack
+    ports:
+      - "4566:4566"           # LocalStack gateway (all services)
+    environment:
+      - SERVICES=s3           # Only run S3 (keeps it lightweight)
+      - DEBUG=0
+      - DEFAULT_REGION=us-east-1
+    volumes:
+      - "./volume:/var/lib/localstack"   # optional persistence (gitignored)
