@@ -162,10 +162,10 @@ Here's the full sequence when a user in Account A accesses S3 in Account B via r
 
 ```mermaid
 sequenceDiagram
-    participant UserA as 👤 User in Account A<br/>(111111111111)
-    participant STS as 🔐 AWS STS
-    participant RoleB as 🎭 Role in Account B<br/>(222222222222)
-    participant S3B as 🪣 S3 in Account B
+    participant UserA as User in Account A<br/>(111111111111)
+    participant STS as AWS STS
+    participant RoleB as Role in Account B<br/>(222222222222)
+    participant S3B as S3 in Account B
 
     Note over UserA: Has identity-based policy<br/>allowing sts:AssumeRole
     UserA->>STS: AssumeRole(arn:aws:iam::222222222222:role/cross-account-reader)
@@ -175,7 +175,7 @@ sequenceDiagram
     Note over UserA: Now operating as<br/>Account B principal
     UserA->>S3B: s3:ListBucket (using temp creds)
     Note over S3B: Checks RoleB's<br/>permissions policy
-    S3B-->>UserA: ✅ Object list returned
+    S3B-->>UserA: Object list returned
 ```
 
 **Two checks must pass for role assumption:**
@@ -237,7 +237,7 @@ If your accounts are organised under an **AWS Organization**, you can avoid list
 aws organizations describe-organization --query "Organization.Id" --output text
 ```
 
-> ✅ **Best part:** `aws:PrincipalOrgID` eliminates the "forgot to add the new account" problem. It's the right default for intra-org cross-account access in established organisations.
+> **Best part:** `aws:PrincipalOrgID` eliminates the "forgot to add the new account" problem. It's the right default for intra-org cross-account access in established organisations.
 
 ### Role chaining
 
@@ -245,9 +245,9 @@ aws organizations describe-organization --query "Organization.Id" --output text
 
 ```mermaid
 graph LR
-    U["👤 Alice<br/>(Account A)"] -->|"1. AssumeRole"| R1["🎭 jump-role<br/>(Account A)"]
-    R1 -->|"2. AssumeRole<br/>from session"| R2["🎭 data-reader<br/>(Account B)"]
-    R2 -->|"3. Read objects"| S3["🪣 S3 Bucket<br/>(Account B)"]
+    U["Alice<br/>(Account A)"] -->|"1. AssumeRole"| R1["jump-role<br/>(Account A)"]
+    R1 -->|"2. AssumeRole<br/>from session"| R2["data-reader<br/>(Account B)"]
+    R2 -->|"3. Read objects"| S3["S3 Bucket<br/>(Account B)"]
 ```
 
 **Why chain roles?**
@@ -583,7 +583,7 @@ Create a third role `account-c-role` that can also assume `account-b-role`. Upda
 
 ---
 
-> ✅ **Best part:** Cross-account role assumption gives you temporary credentials, clean audit trails in CloudTrail, and the ability to revoke all cross-account access by deleting or modifying one role. It's the secure foundation for multi-account architectures.
+> **Best part:** Cross-account role assumption gives you temporary credentials, clean audit trails in CloudTrail, and the ability to revoke all cross-account access by deleting or modifying one role. It's the secure foundation for multi-account architectures.
 
 > ⚠️ **Caveat:** In a real multi-account setup, you'd use AWS Organizations with `aws:PrincipalOrgID` and potentially AWS RAM (Resource Access Manager) for sharing. This single-account simulation teaches the mechanics, but production setups add Organization-level guardrails like Service Control Policies (SCPs) that can override role permissions.
 
@@ -646,12 +646,12 @@ unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 
 ```bash
 # Confirm roles are gone
-aws iam get-role --role-name account-a-role 2>&1 | grep -q "NoSuchEntity" && echo "✅ account-a-role deleted" || echo "❌ account-a-role still exists"
-aws iam get-role --role-name account-b-role 2>&1 | grep -q "NoSuchEntity" && echo "✅ account-b-role deleted" || echo "❌ account-b-role still exists"
-aws iam get-role --role-name local-only-role 2>&1 | grep -q "NoSuchEntity" && echo "✅ local-only-role deleted" || echo "❌ local-only-role still exists"
+aws iam get-role --role-name account-a-role 2>&1 | grep -q "NoSuchEntity" && echo "account-a-role deleted" || echo "account-a-role still exists"
+aws iam get-role --role-name account-b-role 2>&1 | grep -q "NoSuchEntity" && echo "account-b-role deleted" || echo "account-b-role still exists"
+aws iam get-role --role-name local-only-role 2>&1 | grep -q "NoSuchEntity" && echo "local-only-role deleted" || echo "local-only-role still exists"
 
 # Confirm bucket is gone
-aws s3 ls s3://$BUCKET_NAME 2>&1 | grep -q "NoSuchBucket" && echo "✅ Bucket deleted" || echo "❌ Bucket still exists"
+aws s3 ls s3://$BUCKET_NAME 2>&1 | grep -q "NoSuchBucket" && echo "Bucket deleted" || echo "Bucket still exists"
 
 # Confirm you're back to your original identity
 aws sts get-caller-identity

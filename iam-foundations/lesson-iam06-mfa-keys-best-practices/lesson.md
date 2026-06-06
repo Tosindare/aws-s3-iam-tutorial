@@ -82,12 +82,12 @@ Without MFA, authentication depends on a single factor: the credential. If it le
 ```mermaid
 flowchart LR
     subgraph "Single-Factor (Risky)"
-        A1["🔑 Password/Key"] --> B1["✅ Access Granted"]
+        A1["Password/Key"] --> B1["Access Granted"]
     end
     subgraph "Multi-Factor (Secure)"
-        A2["🔑 Password/Key"] --> C["🔐 MFA Check"]
-        D["📱 TOTP Code"] --> C
-        C --> B2["✅ Access Granted"]
+        A2["Password/Key"] --> C["MFA Check"]
+        D["TOTP Code"] --> C
+        C --> B2["Access Granted"]
     end
 ```
 
@@ -182,11 +182,11 @@ Access keys go through a predictable lifecycle. Understanding this lets you mana
 
 ```mermaid
 flowchart LR
-    A["🆕 Create"] --> B["✅ Active Use"]
-    B --> C["🔄 Rotate:<br/>Create new key"]
-    C --> D["⏸️ Deactivate<br/>old key"]
-    D --> E["🧪 Test:<br/>verify new key works"]
-    E --> F["🗑️ Delete<br/>old key"]
+    A["Create"] --> B["Active Use"]
+    B --> C["Rotate:<br/>Create new key"]
+    C --> D["Deactivate<br/>old key"]
+    D --> E["Test:<br/>verify new key works"]
+    E --> F["Delete<br/>old key"]
 ```
 
 **Step-by-step safe rotation:**
@@ -424,7 +424,7 @@ for row in reader:
     if issues:
         print(f"⚠️  {row['user']}: {', '.join(issues)}")
     else:
-        print(f"✅ {row['user']}: OK")
+        print(f"{row['user']}: OK")
 ```
 
 ---
@@ -538,7 +538,7 @@ aws s3 rm s3://mfa-lab-XXXXXX/data.txt --profile mfa-test
 
 **Why it fails:** The `mfa-test-user` has long-term access keys. These keys do *not* carry the MFA flag. The `AllowS3DeleteOnlyWithMFA` statement requires `aws:MultiFactorAuthPresent` to be `true`, which it isn't — so the delete action has no matching Allow, and IAM's default-deny takes effect.
 
-> ✅ **Best part:** This policy pattern — "allow reads always, require MFA for destructive actions" — is exactly how production environments protect critical data. You're learning the real-world approach, not a toy example.
+> **Best part:** This policy pattern — "allow reads always, require MFA for destructive actions" — is exactly how production environments protect critical data. You're learning the real-world approach, not a toy example.
 
 ### Part 6: Generate and inspect a credential report
 
@@ -610,7 +610,7 @@ Note any items flagged as needing attention. These are the same issues the crede
 
 ---
 
-> ✅ **Best part:** MFA conditions in policies give you *surgical* security control. You can allow everyday read access for convenience while requiring MFA only for destructive operations — the security/usability balance that actually works in production.
+> **Best part:** MFA conditions in policies give you *surgical* security control. You can allow everyday read access for convenience while requiring MFA only for destructive operations — the security/usability balance that actually works in production.
 
 > ⚠️ **Caveat:** MFA policies only protect against *credential theft*. They don't protect against a compromised machine where the attacker has access to both the keys *and* the authenticator app. Defense in depth — combining MFA with IP restrictions, short-lived credentials, and monitoring — is the real answer.
 
@@ -691,9 +691,9 @@ aws configure set aws_session_token "" --profile mfa-session
 aws iam delete-account-password-policy
 
 # --- Verify cleanup ---
-aws iam get-user --user-name mfa-test-user 2>&1 | grep -q "NoSuchEntity" && echo "✅ mfa-test-user deleted"
-aws iam get-policy --policy-arn arn:aws:iam::123456789012:policy/S3ReadAndMFADelete 2>&1 | grep -q "NoSuchEntity" && echo "✅ Policy deleted"
-aws s3 ls s3://mfa-lab-XXXXXX 2>&1 | grep -q "NoSuchBucket" && echo "✅ Bucket deleted"
+aws iam get-user --user-name mfa-test-user 2>&1 | grep -q "NoSuchEntity" && echo "mfa-test-user deleted"
+aws iam get-policy --policy-arn arn:aws:iam::123456789012:policy/S3ReadAndMFADelete 2>&1 | grep -q "NoSuchEntity" && echo "Policy deleted"
+aws s3 ls s3://mfa-lab-XXXXXX 2>&1 | grep -q "NoSuchBucket" && echo "Bucket deleted"
 echo "Cleanup complete."
 ```
 

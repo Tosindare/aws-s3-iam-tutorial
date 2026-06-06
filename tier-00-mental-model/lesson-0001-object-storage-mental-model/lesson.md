@@ -78,17 +78,17 @@ To understand why S3 works the way it does, you need to know what problem it sol
 ```mermaid
 graph LR
     subgraph Block Storage
-        A[Fixed-size blocks<br/>e.g. EBS, hard drives]
+        A["Fixed-size blocks<br/>e.g. EBS, hard drives"]
     end
     subgraph File Storage
-        B[Hierarchical files<br/>e.g. EFS, NFS, your laptop]
+        B["Hierarchical files<br/>e.g. EFS, NFS, your laptop"]
     end
     subgraph Object Storage
-        C[Flat key-value objects<br/>e.g. S3, GCS]
+        C["Flat key-value objects<br/>e.g. S3, GCS"]
     end
-    A -->|"Mount as disk<br/>Low latency"| D[EC2 instance]
-    B -->|"Shared mount<br/>POSIX semantics"| D
-    C -->|"HTTP API<br/>Massive scale"| E[Any client anywhere]
+    A -->|"Mount as disk, low latency"| D[EC2 instance]
+    B -->|"Shared mount, POSIX semantics"| D
+    C -->|"HTTP API, massive scale"| E[Any client anywhere]
 ```
 
 **Block storage** (e.g. Amazon EBS) works like a raw hard drive. You attach it to one server, format it with a filesystem, and read/write fixed-size blocks. It's fast, but it's tied to one machine.
