@@ -38,11 +38,11 @@ Imagine an access key leaks — maybe it was committed to a public GitHub repo. 
 
 ```bash
 # Suppose an attacker finds these credentials:
-# AccessKeyId:     AKIAIOSFODNN7EXAMPLE
+# AccessKeyId:     AKIAEXAMPLEKEYID1234
 # SecretAccessKey: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 
 # They configure a profile:
-aws configure set aws_access_key_id AKIAIOSFODNN7EXAMPLE --profile stolen
+aws configure set aws_access_key_id AKIAEXAMPLEKEYID1234 --profile stolen
 aws configure set aws_secret_access_key wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY --profile stolen
 aws configure set region us-east-1 --profile stolen
 

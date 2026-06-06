@@ -469,7 +469,7 @@ If you don't have AWS Organizations (or can't enable it in your environment), yo
 When you create an IAM user, you get:
 ```
 User ARN: arn:aws:iam::123456789012:user/alice
-Access Key: AKIAIOSFODNN7EXAMPLE (permanent until rotated)
+Access Key: AKIAEXAMPLEKEYID1234 (permanent until rotated)
 ```
 
 When Identity Center creates a role, the user gets:

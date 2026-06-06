@@ -171,7 +171,7 @@ The key STS operation is `AssumeRole`. Here's what happens when you call it:
 # What an AssumeRole response looks like
 {
     "Credentials": {
-        "AccessKeyId": "ASIAIOSFODNN7EXAMPLE",
+        "AccessKeyId": "ASIAEXAMPLEKEYID1234",
         "SecretAccessKey": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
         "SessionToken": "FwoGZXIvYXdzEBY...(long string)...",
         "Expiration": "2025-01-15T23:30:00Z"
