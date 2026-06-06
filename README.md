@@ -23,6 +23,15 @@ This isn't a certification cram course. It's a project-driven curriculum built a
 - **Tier 0** — Mental model & first contact
 - **Tier 1** — Core object operations
 
+**IAM Foundations** (prerequisite to Phase B)
+- **IAM-01** — IAM mental model
+- **IAM-02** — Users, groups & policies
+- **IAM-03** — IAM roles & STS
+- **IAM-04** — Least privilege in practice
+- **IAM-05** — Cross-account access
+- **IAM-06** — MFA, key rotation & security best practices
+- **IAM-07** — IAM Identity Center (SSO)
+
 **Phase B — Practitioner**
 - **Tier 2** — Storage classes, lifecycle & cost
 - **Tier 3** — Data protection & resilience
@@ -108,6 +117,7 @@ aws-s3-iam-tutorial/
 ├── 00-setup/
 │   ├── account-and-budget/           ← credentials, budgets, cost alarms
 │   └── localstack/                   ← optional local development
+├── iam-foundations/                  ← IAM zero-to-hero (7 lessons)
 ├── tier-00-mental-model/
 │   ├── README.md                     ← tier intro + lesson index
 │   └── lesson-XXXX-slug/

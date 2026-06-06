@@ -21,6 +21,18 @@ Use this file to track your completion and recall notes as you work through the 
 | 0001 — Object storage mental model | | | |
 | 0002 — First bucket three ways | | | |
 
+## IAM Foundations
+
+| Lesson | Done | Date | Key recall |
+|--------|------|------|------------|
+| IAM-01 — IAM mental model | | | |
+| IAM-02 — Users, groups & policies | | | |
+| IAM-03 — IAM roles & STS | | | |
+| IAM-04 — Least privilege in practice | | | |
+| IAM-05 — Cross-account access | | | |
+| IAM-06 — MFA, key rotation & best practices | | | |
+| IAM-07 — IAM Identity Center (SSO) | | | |
+
 ## Tier 1 — Core Object Operations
 
 | Lesson | Done | Date | Key recall |

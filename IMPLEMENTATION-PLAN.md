@@ -70,6 +70,66 @@ Lessons:
 - `lesson-0106-cli-sync-cp-mechanics`: `aws s3 sync`/`cp`, CRT-based client, multipart tuning, pitfalls
 - Lab: Build CLI/SDK tool for multipart upload with integrity checks + presigned share link
 
+### Phase 2B: IAM Foundations (Sprint 2B)
+
+A dedicated IAM zero-to-hero track that sits between Foundation and Practitioner tiers. All labs use S3 as the target service so IAM learning reinforces S3 skills. Located in `iam-foundations/`.
+
+**IAM-01 — IAM Mental Model**
+
+- What IAM is and why it exists — authentication ("who are you?") vs authorization ("what can you do?")
+- The four principal types: root user, IAM users, IAM groups, IAM roles
+- Why the root user is dangerous and should be locked away after setup
+- Lab: Inspect your own identity with `aws sts get-caller-identity`, explore the IAM Console dashboard
+
+**IAM-02 — Users, Groups & Policies**
+
+- Create IAM users and groups (Console + CLI + Terraform)
+- Policy anatomy: JSON structure (Effect, Action, Resource, Condition), managed vs inline vs customer-managed
+- Attach policies to users/groups — walkthrough of policy visual editor (Console) and JSON
+- Lab: Create a group `s3-readers` with read-only S3 access, add a user, prove they can GET but not PUT
+
+**IAM-03 — IAM Roles & STS**
+
+- What a role is vs a user — no permanent credentials, assumed on demand
+- Trust policies: who can assume the role (services, users, other accounts)
+- AWS STS (Security Token Service): `AssumeRole`, temporary credentials, session tokens
+- When to use roles: EC2 instance profiles, Lambda execution roles, cross-account access, CI/CD
+- Lab: Create a role that grants S3 write access, assume it with STS, prove the temporary credentials work, then expire
+
+**IAM-04 — Least Privilege in Practice**
+
+- The principle of least privilege — why "just give them admin" is a ticking bomb
+- Permission boundaries — a ceiling on what a user/role can ever do
+- IAM Access Analyzer: what it is, how it finds overly permissive policies and public/cross-account access
+- IAM Policy Simulator (Console UI): test policies without deploying them
+- Wildcard dangers: `Action: "*"`, `Resource: "*"` — why they're tempting and how to narrow them
+- Lab: Start with an overly broad policy, use Access Analyzer + Policy Simulator to narrow it to least privilege
+
+**IAM-05 — Cross-Account Access**
+
+- Why cross-account access matters (multi-account strategy, shared data lakes, vendor access)
+- Resource-based policies vs identity-based policies for cross-account
+- Cross-account role assumption: trust policy in Account B, identity policy in Account A
+- `aws:PrincipalOrgID` for org-wide conditions
+- Lab: Simulate cross-account S3 access with two IAM roles (if single account: use role chaining to demonstrate the pattern)
+
+**IAM-06 — MFA, Key Rotation & Security Best Practices**
+
+- MFA (Multi-Factor Authentication): what it is, virtual MFA setup (Console), MFA-protected API operations
+- Access key lifecycle: creation, rotation, deactivation, deletion
+- Credential reports and IAM best practices checklist
+- Password policies for IAM users
+- Lab: Enable MFA on your admin user, create a policy that requires MFA for S3 delete operations, prove it works
+
+**IAM-07 — IAM Identity Center (SSO)**
+
+- What IAM Identity Center is — centralized workforce access management (successor to AWS SSO)
+- When to use it vs IAM users (spoiler: Identity Center is preferred for human users)
+- Federation with external identity providers (Okta, Microsoft Entra ID, Google Workspace)
+- Permission sets and how they map to IAM roles
+- How this connects to S3 Access Grants (Tier 4 preview)
+- Lab: Walkthrough of Identity Center setup (Console-heavy — this is an inherently UI-driven service)
+
 ### Phase 3: Practitioner Tiers (Sprint 3)
 
 **3.1 Tier 2 — Storage Classes, Lifecycle & Cost** (Competencies 5, 6)
